@@ -380,6 +380,7 @@ curl -X PUT http://localhost:2019/config/apps/http/servers/srv0/routes/0 \
 
 ### Running and Updating
 
+- Postgres and Redis only listen on the server itself, because ports Docker publishes skip `ufw`. To reach them from your own machine, use an SSH tunnel: `ssh -L 5432:localhost:5432 <user>@<server>`.
 - Run the backend as a `systemd` service (e.g. `orbit-backend`) that starts `npm run prod` from the `backend` directory, with the user in the `docker` group.
 - [`scripts/deploy.sh`](scripts/deploy.sh) updates a running server:
   1. pull, and install with `npm ci`
