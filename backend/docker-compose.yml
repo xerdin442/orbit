@@ -8,7 +8,7 @@ services:
     volumes:
       - redis-data:/data
     command: >
-      /bin/sh -c "redis-server --requirepass ${REDIS_PASSWORD}"
+      /bin/sh -c "exec redis-server --requirepass ${REDIS_PASSWORD}"
 
   postgres:
     image: postgres:latest
